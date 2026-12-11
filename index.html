@@ -1,145 +1,312 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f4ed">
-    <title>Quiet Space - A Little Peace</title>
-    <meta name="description" content="A quiet little corner of the internet. Take a breath and enjoy the moment.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b27">
+  <meta name="description" content="CentosGalaxy — a quiet corner inspired by nature. Pause, breathe, and enjoy the little things.">
+  <title>CentosGalaxy — Find Your Quiet</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f2f4e9;
+      --muted: #c0cdbd;
+      --deep: #102b27;
+      --green: #23483d;
+      --sage: #a8c2a0;
+      --gold: #e5c98b;
+    }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background: #f5f4ed;
-            color: #35443d;
-            font-family: Georgia, serif;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        linear-gradient(180deg, rgba(8, 25, 23, .38), rgba(8, 25, 23, .88)),
+        radial-gradient(ellipse at 50% 12%, rgba(143, 174, 128, .35), transparent 38%),
+        linear-gradient(145deg, #294d40 0%, #18372f 46%, #0b201f 100%);
+      overflow-x: hidden;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 650px;
-            text-align: center;
-        }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 38rem;
+      height: 38rem;
+      border-radius: 50%;
+      filter: blur(2px);
+      pointer-events: none;
+      opacity: .22;
+    }
 
-        .icon {
-            font-size: 48px;
-            margin-bottom: 30px;
-        }
+    body::before {
+      top: -22rem;
+      left: -15rem;
+      background: radial-gradient(circle, #b6c994, transparent 68%);
+    }
 
-        .label {
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            color: #89978c;
-            margin-bottom: 22px;
-        }
+    body::after {
+      right: -20rem;
+      bottom: -24rem;
+      background: radial-gradient(circle, #d6b87c, transparent 68%);
+    }
 
-        h1 {
-            font-size: clamp(38px, 8vw, 64px);
-            font-weight: normal;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
+    .page {
+      width: min(100% - 40px, 1080px);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .description {
-            font-family: Arial, sans-serif;
-            color: #7d8980;
-            font-size: 15px;
-            line-height: 1.9;
-            margin-bottom: 40px;
-        }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 0;
+      font-family: Arial, sans-serif;
+    }
 
-        .clock {
-            font-size: 32px;
-            letter-spacing: 3px;
-            margin-bottom: 35px;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
 
-        .quote {
-            padding: 30px;
-            border-top: 1px solid #dce0d7;
-            border-bottom: 1px solid #dce0d7;
-            font-size: 19px;
-            font-style: italic;
-            line-height: 1.7;
-        }
+    .brand-mark { color: var(--gold); font-size: 22px; }
+    .nav-note {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
 
-        footer {
-            margin-top: 50px;
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            letter-spacing: 2px;
-            color: #a0a99e;
-        }
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 55px 0 75px;
+      text-align: center;
+    }
 
-        .dot {
-            color: #a5b8a4;
-            font-size: 20px;
-            margin: 0 8px;
-        }
-    </style>
+    .hero { max-width: 760px; }
+
+    .eyebrow {
+      color: var(--sage);
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .moon {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(229, 201, 139, .45);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 42px;
+      box-shadow: 0 0 55px rgba(229, 201, 139, .12);
+      background: rgba(255,255,255,.035);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 9vw, 94px);
+      line-height: .98;
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+
+    h1 span {
+      display: block;
+      color: #c4d4b6;
+      font-style: italic;
+      font-size: .78em;
+      margin-top: 12px;
+    }
+
+    .intro {
+      max-width: 540px;
+      margin: 30px auto 0;
+      color: var(--muted);
+      font: 15px/1.9 Arial, sans-serif;
+    }
+
+    .time-card {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 42px;
+      padding: 18px 34px;
+      border: 1px solid rgba(224, 235, 215, .18);
+      border-radius: 999px;
+      background: rgba(8, 25, 23, .18);
+      backdrop-filter: blur(10px);
+    }
+
+    #clock {
+      color: var(--ink);
+      font: 26px/1.2 Arial, sans-serif;
+      letter-spacing: .12em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #date {
+      color: var(--sage);
+      font: 10px/1.4 Arial, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .quote {
+      max-width: 570px;
+      margin: 48px auto 0;
+      color: #e4e8d9;
+      font-size: clamp(18px, 3vw, 23px);
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    .quote::before {
+      content: "“";
+      color: var(--gold);
+      font-size: 32px;
+      vertical-align: -8px;
+      margin-right: 5px;
+    }
+
+    .quote::after {
+      content: "”";
+      color: var(--gold);
+      font-size: 32px;
+      vertical-align: -8px;
+      margin-left: 5px;
+    }
+
+    .breath {
+      margin-top: 42px;
+      color: var(--sage);
+      font: 10px/1.5 Arial, sans-serif;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 30px;
+      border-top: 1px solid rgba(224, 235, 215, .14);
+      color: rgba(220, 231, 213, .62);
+      font: 10px/1.6 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .page { width: min(100% - 30px, 1080px); }
+      header { padding: 23px 0; }
+      .nav-note { display: none; }
+      main { padding: 55px 0 60px; }
+      .moon { width: 78px; height: 78px; font-size: 35px; }
+      .intro { font-size: 14px; }
+      .time-card { margin-top: 34px; padding: 16px 28px; }
+      .quote { margin-top: 38px; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .moon { animation: float 6s ease-in-out infinite; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-7px); }
+      }
+    }
+  </style>
 </head>
-
 <body>
-    <main class="container">
-        <div class="icon">☁️</div>
+  <div class="page">
+    <header>
+      <a class="brand" href="./" aria-label="CentosGalaxy home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>CentosGalaxy</span>
+      </a>
+      <div class="nav-note">A quiet corner of the internet</div>
+    </header>
 
-        <div class="label">A LITTLE SPACE FOR YOU</div>
-
-        <h1>Find Your<br>Quiet Moment.</h1>
-
-        <p class="description">
-            Slow down. Take a breath.<br>
-            You don't have to rush everything.
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="eyebrow">Breathe in · Let the world slow down</div>
+        <div class="moon" aria-hidden="true">☾</div>
+        <h1 id="headline">Find your <span>quiet moment.</span></h1>
+        <p class="intro">
+          A little space to pause, breathe, and reconnect with the simple beauty
+          around you. There is no rush. Take this moment for yourself.
         </p>
 
-        <div class="clock" id="clock">00:00:00</div>
-
-        <div class="quote" id="quote">
-            "Every moment is a fresh beginning."
+        <div class="time-card" aria-label="Current local time and date">
+          <div id="clock">--:--:--</div>
+          <div id="date">Your local time</div>
         </div>
 
-        <footer>
-            MADE WITH PEACE
-            <span class="dot">·</span>
-            © 2026 QUIET SPACE CentosGalaxy
-        </footer>
+        <p class="quote" id="quote" aria-live="polite">
+          Somewhere, something wonderful is waiting to be noticed.
+        </p>
+        <div class="breath">Inhale calm <span aria-hidden="true">·</span> Exhale worry</div>
+      </section>
     </main>
 
-    <script>
-        function updateClock() {
-            const now = new Date();
+    <footer>
+      <span>Made for a slower moment</span>
+      <span>© <span id="year"></span> CentosGalaxy</span>
+    </footer>
+  </div>
 
-            document.getElementById("clock").textContent =
-                now.toLocaleTimeString("vi-VN", {
-                    hour12: false
-                });
-        }
+  <script>
+    (() => {
+      const clock = document.getElementById("clock");
+      const date = document.getElementById("date");
+      const year = document.getElementById("year");
+      const quote = document.getElementById("quote");
 
-        const quotes = [
-            "Every moment is a fresh beginning.",
-            "Take it slow. Everything has its time.",
-            "Peace begins with a single breath.",
-            "Enjoy the little things in life.",
-            "Sometimes doing nothing is everything."
-        ];
+      const quotes = [
+        "Somewhere, something wonderful is waiting to be noticed.",
+        "Nature does not hurry, yet everything is accomplished.",
+        "Almost everything will work again if you unplug it for a few minutes.",
+        "Look deep into nature, and you will understand everything better.",
+        "A quiet mind can hear the beauty of ordinary things."
+      ];
 
-        document.getElementById("quote").textContent =
-            '"' + quotes[Math.floor(Math.random() * quotes.length)] + '"';
+      function updateTime() {
+        const now = new Date();
+        clock.textContent = new Intl.DateTimeFormat(undefined, {
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(now);
+        date.textContent = new Intl.DateTimeFormat(undefined, {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        }).format(now);
+        year.textContent = now.getFullYear();
+      }
 
-        updateClock();
-        setInterval(updateClock, 1000);
-    </script>
+      quote.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+      updateTime();
+      window.setInterval(updateTime, 1000);
+    })();
+  </script>
 </body>
 </html>
