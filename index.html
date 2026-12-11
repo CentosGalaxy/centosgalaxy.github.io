@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4ed">
+    <title>Quiet Space - A Little Peace</title>
+    <meta name="description" content="A quiet little corner of the internet. Take a breath and enjoy the moment.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #f5f4ed;
+            color: #35443d;
+            font-family: Georgia, serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 30px;
+        }
+
+        .label {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #89978c;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 64px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-family: Arial, sans-serif;
+            color: #7d8980;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 40px;
+        }
+
+        .clock {
+            font-size: 32px;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+        }
+
+        .quote {
+            padding: 30px;
+            border-top: 1px solid #dce0d7;
+            border-bottom: 1px solid #dce0d7;
+            font-size: 19px;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #a0a99e;
+        }
+
+        .dot {
+            color: #a5b8a4;
+            font-size: 20px;
+            margin: 0 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="icon">☁️</div>
+
+        <div class="label">A LITTLE SPACE FOR YOU</div>
+
+        <h1>Find Your<br>Quiet Moment.</h1>
+
+        <p class="description">
+            Slow down. Take a breath.<br>
+            You don't have to rush everything.
+        </p>
+
+        <div class="clock" id="clock">00:00:00</div>
+
+        <div class="quote" id="quote">
+            "Every moment is a fresh beginning."
+        </div>
+
+        <footer>
+            MADE WITH PEACE
+            <span class="dot">·</span>
+            © 2026 QUIET SPACE CentosGalaxy
+        </footer>
+    </main>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            document.getElementById("clock").textContent =
+                now.toLocaleTimeString("vi-VN", {
+                    hour12: false
+                });
+        }
+
+        const quotes = [
+            "Every moment is a fresh beginning.",
+            "Take it slow. Everything has its time.",
+            "Peace begins with a single breath.",
+            "Enjoy the little things in life.",
+            "Sometimes doing nothing is everything."
+        ];
+
+        document.getElementById("quote").textContent =
+            '"' + quotes[Math.floor(Math.random() * quotes.length)] + '"';
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
